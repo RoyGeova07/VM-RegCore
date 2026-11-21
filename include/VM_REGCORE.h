@@ -45,6 +45,10 @@ public:
     // Ciclo principal de ejecución (Fetch - Decode - Execute)
     std::expected<void, VMError> run();
 
+    size_t registros_contados()const;
+    size_t programa_contador()const;
+    size_t tamanio_memoria()const;
+
 private:
     // Funciones auxiliares que el estudiante debe implementar en el .cpp
     std::expected<uint8_t, VMError> fetch();

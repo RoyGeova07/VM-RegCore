@@ -5,7 +5,12 @@ using namespace std;
 int main()
 {
 
-    cout<<"Hola maquina virtual\n";
+    VM_RegCore vm;
+    cout<<"VM-Regcore inicializado correctamente\n";
+    cout<<"Registros: "<<vm.registros_contados()<<"\n";
+    cout<<"PC: "<<vm.programa_contador()<<"\n";
+    cout<<"Tamanio de la memoria: "<<vm.tamanio_memoria()<<" bytes\n";
+
 
     return 0;
 }
