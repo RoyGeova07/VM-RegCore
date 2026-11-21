@@ -8,6 +8,20 @@
 #include <expected>
 #include <span>
 
+//opcode: es un numero que identifica una instruccion
+enum class Opcode:uint8_t
+{
+
+    LOAD_IM=0x01,
+    MOV=0x02,
+    ADD=0x03,
+    SUB=0x04,
+    JMP_IF=0x05,
+    PRINT=0x06,
+    HALT=0xFF
+
+};
+
 // Tipos de errores que la VM puede devolver
 enum class VMError {
     INVALID_OPCODE,
