@@ -6,48 +6,27 @@ int main()
 {
 
     VM_RegCore vm;
-    // auto result=vm.load_binary("test.bin");
-    // if(!result)
-    // {
-
-    //     cout<<"Error al cargar el archivo binario\n";
-    //     return 1;
-
-    // }
-    // cout<<"Archivo binario cargado correctamente\n";
-    // auto byte1=vm.fetch();
-    // auto byte2=vm.fetch();
-    // auto byte3=vm.fetch();
-    // if(!byte1||!byte2||!byte3)
-    // {
-
-    //     cout<<"Error durante el fetch\n";
-    //     return 1;   
-
-    // }
-    // cout<<"Byte 1: "<<static_cast<int>(*byte1)<<"\n";
-    // cout<<"Byte 2: "<<static_cast<int>(*byte2)<<"\n";
-    // cout<<"Byte 3: "<<static_cast<int>(*byte3)<<"\n";
-
-    // cout<<"PC actual: "<<vm.programa_contador()<<"\n";
-
-    for(int i=0; i<8;++i)
+    uint8_t opcodes[]={1,2,3,4,5,6,255};
+    for(uint8_t opcode:opcodes)
     {
-        auto result=vm.fetch();
+
+        auto result=vm.decode(opcode);
         if(!result)
         {
 
-            cout<<"Error inesperado durante Fetch\n";
+            cout<<"Opcode invalido: "<<static_cast<int>(opcode)<<"\n";
             return 1;
 
         }
+        cout<<"Opcode "<<static_cast<int>(opcode)<<" reconocido correctamente\n";
 
+        
     }
-    auto invalid_fetch=vm.fetch();
-    if(!invalid_fetch)
+    auto invalido=vm.decode(99);
+    if(!invalido)
     {
 
-        cout<<"Fin de memoria detectado correctamente\n";
+        cout<<"Opcode 99 rechazado correctamente\n";
 
     }
 

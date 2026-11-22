@@ -66,9 +66,13 @@ public:
     size_t tamanio_memoria()const;
 
     std::expected<uint8_t, VMError> fetch();
+    
+    std::expected<Opcode,VMError>decode(uint8_t opcode);
 private:
+
     // Funciones auxiliares que el estudiante debe implementar en el .cpp
     std::expected<void, VMError> execute_instruction(uint8_t opcode);
+
 };
 
 #endif // VM_REGCORE_H

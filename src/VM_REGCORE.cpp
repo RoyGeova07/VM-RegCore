@@ -101,3 +101,37 @@ expected<uint8_t,VMError>VM_RegCore::fetch()
     return byte;
 
 }
+
+expected<Opcode,VMError>VM_RegCore::decode(uint8_t opcode)
+{
+
+    switch(opcode)
+    {
+
+        case static_cast<uint8_t>(Opcode::LOAD_IM):
+            return Opcode::LOAD_IM;
+
+        case static_cast<uint8_t>(Opcode::MOV):
+            return Opcode::MOV;
+
+        case static_cast<uint8_t>(Opcode::ADD):
+            return Opcode::ADD;
+
+        case static_cast<uint8_t>(Opcode::SUB):
+            return Opcode::SUB;
+
+        case static_cast<uint8_t>(Opcode::JMP_IF):
+            return Opcode::JMP_IF;
+
+        case static_cast<uint8_t>(Opcode::PRINT):
+            return Opcode::PRINT;
+
+        case static_cast<uint8_t>(Opcode::HALT):
+            return Opcode::HALT;
+
+        default:
+            return unexpected(VMError::INVALID_OPCODE);
+
+    }
+
+}
