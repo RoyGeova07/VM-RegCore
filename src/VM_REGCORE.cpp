@@ -80,6 +80,7 @@ expected<void,VMError>VM_RegCore::load_binary(const string& filename)
 
     instruction_memory=move(buffer);
     pc=0;
+    detenido=false;
 
     return{};
 
@@ -133,5 +134,72 @@ expected<Opcode,VMError>VM_RegCore::decode(uint8_t opcode)
             return unexpected(VMError::INVALID_OPCODE);
 
     }
+
+}
+
+expected<void,VMError>VM_RegCore::execute(Opcode opcode)
+{
+
+    switch (opcode)
+    {
+    case Opcode::HALT:
+        detenido=true;
+        return{};
+    
+    default:
+        return unexpected(VMError::INSTRUCCION_NO_IMPLEMENTADA);
+    }  
+
+}
+
+expected<void,VMError>VM_RegCore::run()
+{
+
+    detenido=false;
+    while(!detenido)
+    {
+
+        //fetch del opcode
+        auto opcode_byte=fetch();
+        if(!opcode_byte)
+        {
+
+            return unexpected(opcode_byte.error());
+
+        }
+
+        //decode del opcode
+        auto opcode=decode(*opcode_byte);
+        if(!opcode)
+        {
+
+            return unexpected(opcode.error());
+
+        }
+        //consumir los 3 bytes restantes, de la instruccion de 32 bits
+        for(int i=0;i<3;i++)
+        {
+
+            auto operand_byte=fetch();
+            if(!opcode_byte)
+            {
+
+                return unexpected(operand_byte.error());
+
+            }
+
+        }
+
+        //execute
+        auto execution_result=execute(*opcode);
+        if(!execution_result)
+        {
+
+            return unexpected(execution_result.error());
+
+        }
+
+    }
+    return{};
 
 }

@@ -30,7 +30,8 @@ enum class VMError {
     TYPE_MISMATCH,
     FILE_NOT_FOUND,
     ERROR_LECTURA_ARCHIVO,
-    CONTADOR_PROGRAMA_FUERA_DE_LIMITES
+    CONTADOR_PROGRAMA_FUERA_DE_LIMITES,
+    INSTRUCCION_NO_IMPLEMENTADA,
 };
 
 // Puntero simulado para gestión de memoria futura
@@ -49,6 +50,7 @@ private:
     
     // Program Counter
     size_t pc;
+    bool detenido=false;
 
 public:
     // Constructor: Inicializa los 16 registros y el PC en 0
@@ -59,7 +61,7 @@ public:
     std::expected<void, VMError> load_binary(const std::string& filename);
 
     // Ciclo principal de ejecución (Fetch - Decode - Execute)
-    std::expected<void, VMError> run();
+    std::expected<void, VMError> run();//coordina las funciones
 
     size_t registros_contados()const;
     size_t programa_contador()const;
@@ -69,9 +71,10 @@ public:
     
     std::expected<Opcode,VMError>decode(uint8_t opcode);
 private:
-
+    
     // Funciones auxiliares que el estudiante debe implementar en el .cpp
     std::expected<void, VMError> execute_instruction(uint8_t opcode);
+    std::expected<void,VMError>execute(Opcode opcode);//realiza la operacion
 
 };
 

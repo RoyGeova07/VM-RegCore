@@ -6,29 +6,25 @@ int main()
 {
 
     VM_RegCore vm;
-    uint8_t opcodes[]={1,2,3,4,5,6,255};
-    for(uint8_t opcode:opcodes)
+    auto resultado_carga=vm.load_binary("invalid.bin");
+    if(!resultado_carga)
     {
 
-        auto result=vm.decode(opcode);
-        if(!result)
-        {
+        cout<<"Error al cargar el programa\n";
+        return 1;
 
-            cout<<"Opcode invalido: "<<static_cast<int>(opcode)<<"\n";
-            return 1;
-
-        }
-        cout<<"Opcode "<<static_cast<int>(opcode)<<" reconocido correctamente\n";
-
-        
     }
-    auto invalido=vm.decode(99);
-    if(!invalido)
+    cout<<"Programa cargado correctamente\n";
+    auto run_result=vm.run();
+    if(!run_result)
     {
 
-        cout<<"Opcode 99 rechazado correctamente\n";
+        cout<<"Error durante la ejecucion de la VM\n";
+        return 1;
 
     }
+    cout<<"Programa ejecutaco correctamente\n";
+    cout<<"PC final: "<<vm.programa_contador()<<"\n";
 
     return 0;
 }
