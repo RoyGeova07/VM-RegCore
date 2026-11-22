@@ -28,7 +28,8 @@ enum class VMError {
     REG_OUT_OF_BOUNDS,
     DIVISION_BY_ZERO,
     TYPE_MISMATCH,
-    FILE_NOT_FOUND
+    FILE_NOT_FOUND,
+    ERROR_LECTURA_ARCHIVO
 };
 
 // Puntero simulado para gestión de memoria futura

@@ -1,4 +1,6 @@
 #include"VM_REGCORE.h"
+#include<fstream>
+using namespace std;
 
 VM_RegCore::VM_RegCore():registers(16,RegisterData{0}),instruction_memory{},pc(0)
 {
@@ -28,5 +30,57 @@ size_t VM_RegCore::tamanio_memoria()const
 {
 
     return instruction_memory.size();
+
+}
+
+expected<void,VMError>VM_RegCore::load_binary(const string& filename)
+{
+
+    ifstream file(filename,ios::binary);
+    if(!file)
+    {
+
+        return unexpected(VMError::FILE_NOT_FOUND);
+
+    }
+
+    file.seekg(0,ios::end);
+    streampos end_position=file.tellg();
+
+    if(end_position<0)
+    {
+
+        return unexpected(VMError::ERROR_LECTURA_ARCHIVO);
+
+    }
+    
+    size_t file_size=static_cast<size_t>(end_position);
+    file.seekg(0,ios::beg);
+
+    if(!file_size)
+    {
+
+        return unexpected(VMError::ERROR_LECTURA_ARCHIVO);
+
+    }
+
+    vector<uint8_t>buffer(file_size);
+    if(file_size>0)
+    {
+
+        file.read(reinterpret_cast<char*>(buffer.data()),static_cast<streamsize>(file_size));
+
+    }
+    if(!file||static_cast<size_t>(file.gcount())!=file_size)
+    {
+
+        return unexpected(VMError::ERROR_LECTURA_ARCHIVO);
+
+    }
+
+    instruction_memory=move(buffer);
+    pc=0;
+
+    return{};
 
 }
