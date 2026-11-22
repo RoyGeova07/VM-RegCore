@@ -6,30 +6,50 @@ int main()
 {
 
     VM_RegCore vm;
-    auto result=vm.load_binary("test.bin");
-    if(!result)
-    {
+    // auto result=vm.load_binary("test.bin");
+    // if(!result)
+    // {
 
-        cout<<"Error al cargar el archivo binario\n";
-        return 1;
+    //     cout<<"Error al cargar el archivo binario\n";
+    //     return 1;
+
+    // }
+    // cout<<"Archivo binario cargado correctamente\n";
+    // auto byte1=vm.fetch();
+    // auto byte2=vm.fetch();
+    // auto byte3=vm.fetch();
+    // if(!byte1||!byte2||!byte3)
+    // {
+
+    //     cout<<"Error durante el fetch\n";
+    //     return 1;   
+
+    // }
+    // cout<<"Byte 1: "<<static_cast<int>(*byte1)<<"\n";
+    // cout<<"Byte 2: "<<static_cast<int>(*byte2)<<"\n";
+    // cout<<"Byte 3: "<<static_cast<int>(*byte3)<<"\n";
+
+    // cout<<"PC actual: "<<vm.programa_contador()<<"\n";
+
+    for(int i=0; i<8;++i)
+    {
+        auto result=vm.fetch();
+        if(!result)
+        {
+
+            cout<<"Error inesperado durante Fetch\n";
+            return 1;
+
+        }
 
     }
-    cout<<"Archivo binario cargado correctamente\n";
-    cout<<"Tamanio de la memoria: "<<vm.tamanio_memoria()<<" bytes\n";
-    cout<<"PC: "<<vm.programa_contador()<<"\n";
-    // cout<<"VM-Regcore inicializado correctamente\n";
-    // cout<<"Registros: "<<vm.registros_contados()<<"\n";
-    // cout<<"PC: "<<vm.programa_contador()<<"\n";
-    // cout<<"Tamanio de la memoria: "<<vm.tamanio_memoria()<<" bytes\n";
-    // cout<<"Opcode ADD: "<<static_cast<int>(Opcode::ADD)<<"\n";
-    // cout<<"Opcode LOAD_IM: "<<static_cast<int>(Opcode::LOAD_IM)<<"\n";
-    // cout<<"Opcode MOV: "<<static_cast<int>(Opcode::MOV)<<"\n";
-    // cout<<"Opcode SUB: "<<static_cast<int>(Opcode::SUB)<<"\n";
-    // cout<<"Opcode JMP_IF: "<<static_cast<int>(Opcode::JMP_IF)<<"\n";
-    // cout<<"Opcode PRINT: "<<static_cast<int>(Opcode::PRINT)<<"\n";
-    // cout<<"Opcode HALT: "<<static_cast<int>(Opcode::HALT)<<"\n";
+    auto invalid_fetch=vm.fetch();
+    if(!invalid_fetch)
+    {
 
+        cout<<"Fin de memoria detectado correctamente\n";
 
+    }
 
     return 0;
 }

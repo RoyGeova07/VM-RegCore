@@ -84,3 +84,20 @@ expected<void,VMError>VM_RegCore::load_binary(const string& filename)
     return{};
 
 }
+
+expected<uint8_t,VMError>VM_RegCore::fetch()
+{
+
+    if(pc>=instruction_memory.size())
+    {
+
+        return unexpected(VMError::CONTADOR_PROGRAMA_FUERA_DE_LIMITES);
+
+    }
+    uint8_t byte=instruction_memory[pc];
+
+    ++pc;
+
+    return byte;
+
+}

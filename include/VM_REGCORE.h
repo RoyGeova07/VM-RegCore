@@ -29,7 +29,8 @@ enum class VMError {
     DIVISION_BY_ZERO,
     TYPE_MISMATCH,
     FILE_NOT_FOUND,
-    ERROR_LECTURA_ARCHIVO
+    ERROR_LECTURA_ARCHIVO,
+    CONTADOR_PROGRAMA_FUERA_DE_LIMITES
 };
 
 // Puntero simulado para gestión de memoria futura
@@ -64,9 +65,9 @@ public:
     size_t programa_contador()const;
     size_t tamanio_memoria()const;
 
+    std::expected<uint8_t, VMError> fetch();
 private:
     // Funciones auxiliares que el estudiante debe implementar en el .cpp
-    std::expected<uint8_t, VMError> fetch();
     std::expected<void, VMError> execute_instruction(uint8_t opcode);
 };
 
