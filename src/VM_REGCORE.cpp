@@ -109,8 +109,8 @@ expected<Opcode,VMError>VM_RegCore::decode(uint8_t opcode)
     switch(opcode)
     {
 
-        case static_cast<uint8_t>(Opcode::LOAD_IM):
-            return Opcode::LOAD_IM;
+        case static_cast<uint8_t>(Opcode::LOAD_IMM):
+            return Opcode::LOAD_IMM;
 
         case static_cast<uint8_t>(Opcode::MOV):
             return Opcode::MOV;
@@ -137,12 +137,28 @@ expected<Opcode,VMError>VM_RegCore::decode(uint8_t opcode)
 
 }
 
-expected<void,VMError>VM_RegCore::execute(Opcode opcode)
+expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operandos)
 {
 
     switch (opcode)
     {
+    
+    case Opcode::LOAD_IMM:
+    {
+        size_t reg_destino=operandos[0];
+        if(reg_destino>=registers.size())
+        {
+
+            return unexpected(VMError::REG_OUT_OF_BOUNDS);
+
+        }
+        uint16_t valor=static_cast<uint16_t>((operandos[1]<<8|operandos[2]));
+        registers[reg_destino]=static_cast<int>(valor);
+        return{};
+
+    }
     case Opcode::HALT:
+
         detenido=true;
         return{};
     
@@ -177,21 +193,23 @@ expected<void,VMError>VM_RegCore::run()
 
         }
         //consumir los 3 bytes restantes, de la instruccion de 32 bits
-        for(int i=0;i<3;i++)
+        Operandos operandos{};
+        for(int i=0;i<operandos.size();i++)
         {
 
             auto operand_byte=fetch();
-            if(!opcode_byte)
+            if(!operand_byte)
             {
 
                 return unexpected(operand_byte.error());
 
             }
+            operandos[i]=*operand_byte;
 
         }
 
         //execute
-        auto execution_result=execute(*opcode);
+        auto execution_result=execute(*opcode,operandos);
         if(!execution_result)
         {
 
@@ -201,5 +219,18 @@ expected<void,VMError>VM_RegCore::run()
 
     }
     return{};
+
+}
+
+expected<int,VMError>VM_RegCore::leer_registros(size_t indice)const
+{
+
+    if(indice>=registers.size())
+    {
+
+        return unexpected(VMError::REG_OUT_OF_BOUNDS);
+
+    }
+    return get<int>(registers[indice]);
 
 }

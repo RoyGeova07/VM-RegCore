@@ -7,12 +7,15 @@
 #include <string>
 #include <expected>
 #include <span>
+#include<array>
+
+using namespace std;
 
 //opcode: es un numero que identifica una instruccion
 enum class Opcode:uint8_t
 {
 
-    LOAD_IM=0x01,
+    LOAD_IMM=0x01,
     MOV=0x02,
     ADD=0x03,
     SUB=0x04,
@@ -36,6 +39,9 @@ enum class VMError {
 
 // Puntero simulado para gestión de memoria futura
 using HeapPointer = size_t;
+
+
+using Operandos=array<uint8_t,3>;
 
 // Banco de registros dinámico usando std::variant (C++17/23)
 using RegisterData = std::variant<int, float, std::string, HeapPointer>;
@@ -70,11 +76,12 @@ public:
     std::expected<uint8_t, VMError> fetch();
     
     std::expected<Opcode,VMError>decode(uint8_t opcode);
+    expected<int,VMError>leer_registros(size_t indice)const;
 private:
     
     // Funciones auxiliares que el estudiante debe implementar en el .cpp
     std::expected<void, VMError> execute_instruction(uint8_t opcode);
-    std::expected<void,VMError>execute(Opcode opcode);//realiza la operacion
+    std::expected<void,VMError>execute(Opcode opcode,const Operandos& operandos);//realiza la operacion
 
 };
 
