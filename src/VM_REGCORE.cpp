@@ -157,6 +157,22 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
         return{};
 
     }
+    case Opcode::MOV:
+    {
+
+        size_t reg_destino=operandos[0];
+        size_t reg_origen=operandos[1];
+        if(reg_destino>=registers.size()||reg_origen>=registers.size())
+        {
+
+            return unexpected(VMError::REG_OUT_OF_BOUNDS);
+
+        }
+        registers[reg_destino]=registers[reg_origen];
+        return{};
+
+    }
+
     case Opcode::HALT:
 
         detenido=true;

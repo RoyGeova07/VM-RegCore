@@ -6,7 +6,7 @@ int main()
 {
 
     VM_RegCore vm;
-    auto resultado_carga=vm.load_binary("archivos_binarios/multi_load.bin");
+    auto resultado_carga=vm.load_binary("archivos_binarios/mov_invalid_source.bin");
     if(!resultado_carga)
     {
 
@@ -27,8 +27,7 @@ int main()
 
     auto r1=vm.leer_registros(1);
     auto r2=vm.leer_registros(2);
-    auto r3=vm.leer_registros(3);
-    if(!r1|!r2|!r3)
+    if(!r1|!r2)
     {
 
         cout<<"Error al consultar los registros\n";
@@ -36,8 +35,8 @@ int main()
 
     }
     cout<<"R1: "<<*r1<<'\n';
-    cout<<"R2: "<<*r2<<'\n';
-    cout<<"R3: "<<*r3<<'\n';
+    cout<<"R15: "<<*r2<<'\n';
+
     cout<<"PC final: "<<vm.programa_contador()<<'\n';
 
     return 0;
