@@ -177,6 +177,29 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
 
         detenido=true;
         return{};
+
+    case Opcode::ADD:
+    {
+
+        size_t reg_destino=operandos[0];
+        size_t reg_origen1=operandos[1];
+        size_t reg_origen2=operandos[2];
+
+        if(reg_destino>=registers.size()||reg_origen1>=registers.size()||reg_origen2>=registers.size())
+        {
+
+            return unexpected(VMError::REG_OUT_OF_BOUNDS);
+
+        }
+        //aqui se obtiene los valores enteros de los registros, ya que no puedo hacer sumas con el variant 
+        int valor_1=get<int>(registers[reg_origen1]);
+        int valor_2=get<int>(registers[reg_origen2]);
+        int result=valor_1+valor_2;
+        registers[reg_destino]=result;
+
+        return{};
+
+    }
     
     default:
         return unexpected(VMError::INSTRUCCION_NO_IMPLEMENTADA);
