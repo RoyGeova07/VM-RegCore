@@ -6,7 +6,7 @@ int main()
 {
 
     VM_RegCore vm;
-    auto resultado_carga=vm.load_binary("archivos_binarios/add_invalid_dest.bin");
+    auto resultado_carga=vm.load_binary("archivos_binarios/sub_invalid_dest.bin");
     if(!resultado_carga)
     {
 
@@ -28,7 +28,7 @@ int main()
     auto r1=vm.leer_registros(1);
     auto r2=vm.leer_registros(2);
     auto r3=vm.leer_registros(3);
-    if(!r1|!r2|!r3)
+    if(!r1||!r2||!r3)
     {
 
         cout<<"Error al consultar los registros\n";

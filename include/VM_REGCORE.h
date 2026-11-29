@@ -15,13 +15,13 @@ using namespace std;
 enum class Opcode:uint8_t
 {
 
-    LOAD_IMM=0x01,
-    MOV=0x02,
-    ADD=0x03,
-    SUB=0x04,
-    JMP_IF=0x05,
-    PRINT=0x06,
-    HALT=0xFF
+    LOAD_IMM=0x01,//cargar valor 
+    MOV=0x02,//copiar valor
+    ADD=0x03,//Sumar
+    SUB=0x04,//Resta
+    JMP_IF=0x05,//Saltar condicionalmente
+    PRINT=0x06,//Mostrar valor
+    HALT=0xFF//detener ejecucion
 
 };
 

@@ -154,7 +154,7 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
         }
         uint16_t valor=static_cast<uint16_t>((operandos[1]<<8|operandos[2]));
         registers[reg_destino]=static_cast<int>(valor);
-        return{};
+        return{};//la funcion termino con exito
 
     }
     case Opcode::MOV:
@@ -195,6 +195,27 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
         int valor_1=get<int>(registers[reg_origen1]);
         int valor_2=get<int>(registers[reg_origen2]);
         int result=valor_1+valor_2;
+        registers[reg_destino]=result;
+
+        return{};
+
+    }
+    case Opcode::SUB:
+    {
+
+        size_t reg_destino=operandos[0];
+        size_t reg_origen1=operandos[1];
+        size_t reg_origen2=operandos[2];
+
+        if(reg_destino>=registers.size()||reg_origen1>=registers.size()||reg_origen2>=registers.size())
+        {
+
+            return unexpected(VMError::REG_OUT_OF_BOUNDS);
+
+        }
+        int valor_1=get<int>(registers[reg_origen1]);
+        int valor_2=get<int>(registers[reg_origen2]);
+        int result=valor_1-valor_2;
         registers[reg_destino]=result;
 
         return{};
