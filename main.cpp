@@ -6,7 +6,7 @@ int main()
 {
 
     VM_RegCore vm;
-    auto resultado_carga=vm.load_binary("archivos_binarios/sub_invalid_dest.bin");
+    auto resultado_carga=vm.load_binary("archivos_binarios/print_invalid.bin");
     if(!resultado_carga)
     {
 

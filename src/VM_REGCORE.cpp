@@ -1,5 +1,6 @@
 #include"VM_REGCORE.h"
 #include<fstream>
+#include<iostream>
 using namespace std;
 
 VM_RegCore::VM_RegCore():registers(16,RegisterData{0}),instruction_memory{},pc(0)
@@ -172,6 +173,29 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
         return{};
 
     }
+    case Opcode::PRINT:
+    {
+
+        //identificar registro 
+        size_t reg_origen=operandos[0];
+        if(reg_origen>=registers.size())//validar que el registro exista
+        {
+
+            return unexpected(VMError::REG_OUT_OF_BOUNDS);
+
+        }
+        cout<<"R"<<reg_origen<<": ";
+        //se usa visit,porque el registro se almacena en RegisterData, que es un variant
+        visit([](const auto& valor)
+        {
+
+            cout<<valor;
+
+        },registers[reg_origen]);
+        cout<<"\n";
+        return{};
+
+    }
 
     case Opcode::HALT:
 
@@ -221,6 +245,7 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
         return{};
 
     }
+
     
     default:
         return unexpected(VMError::INSTRUCCION_NO_IMPLEMENTADA);
