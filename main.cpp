@@ -6,11 +6,12 @@ int main()
 {
 
     VM_RegCore vm;
-    auto resultado_carga=vm.load_binary("archivos_binarios/print_invalid.bin");
+    auto resultado_carga=vm.load_binary("archivos_binarios/jmp_if_misaligned.bin");
     if(!resultado_carga)
     {
 
         cout<<"Error al cargar el programa\n";
+        cout<<"Codigo de error:"<<static_cast<int>(resultado_carga.error())<<"\n";
         return 1;
 
     }
@@ -20,6 +21,7 @@ int main()
     {
 
         cout<<"Error durante la ejecucion de la VM\n";
+        cout<<"Codigo de error:"<<static_cast<int>(run_result.error())<<"\n";
         return 1;
 
     }

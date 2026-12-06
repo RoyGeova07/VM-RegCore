@@ -245,6 +245,46 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
         return{};
 
     }
+    case Opcode::JMP_IF:
+    {
+
+        //se obtiene el registro que contiene la condicion
+        size_t reg_condicion=operandos[0];
+
+        //se valida que el registro exista
+        if(reg_condicion>=registers.size())
+        {
+
+            return unexpected(VMError::REG_OUT_OF_BOUNDS);
+
+        }
+        //se obtiene el valor entero del registro
+        //se usa get_if, porque registerdata es un variant, que puede almacenar distintos tipos, get_if me permite comprobar 
+        //si realmente contiene un entero sin provocar una excepcion
+        auto valor=get_if<int>(&registers[reg_condicion]);
+        if(valor==nullptr)
+        {
+
+            return unexpected(VMError::TYPE_MISMATCH);
+
+        }
+        //se reconstruye la direccion de salta(16 bits)
+        uint16_t direccion=static_cast<uint16_t>(static_cast<uint16_t>(operandos[1]<<8)|static_cast<uint16_t>(operandos[2]));
+        if(*valor!=0)
+        {
+
+            //se comprueba que la direccion sea valida
+            if(direccion>=instruction_memory.size()||direccion%4!=0){
+
+                return unexpected(VMError::CONTADOR_PROGRAMA_FUERA_DE_LIMITES);
+
+            }
+            pc=direccion;
+
+        }
+        return{};
+
+    }
 
     
     default:
