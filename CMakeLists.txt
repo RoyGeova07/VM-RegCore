@@ -26,6 +26,9 @@ add_executable(VM_RegCore_App ${SOURCES})
 # add_executable(VM_RegCore_Tests tests/test_main.cpp src/VM_REGCORE.cpp)
 # ...
 
-#Menu de pruebas
+#Menu de pruebas con las unitarias
 add_executable(VM_RegCore_Tests tests/test_main.cpp src/VM_REGCORE.cpp)
 target_compile_definitions(VM_RegCore_Tests PRIVATE RUTA_BINARIOS="${CMAKE_SOURCE_DIR}/archivos_binarios")
+
+enable_testing()
+add_test(NAME pruebas_vm COMMAND VM_RegCore_Tests --tests)
