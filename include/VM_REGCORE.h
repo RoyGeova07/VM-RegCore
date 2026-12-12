@@ -8,6 +8,7 @@
 #include <expected>
 #include <span>
 #include<array>
+#include<type_traits>
 
 using namespace std;
 

@@ -215,13 +215,28 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
             return unexpected(VMError::REG_OUT_OF_BOUNDS);
 
         }
-        //aqui se obtiene los valores enteros de los registros, ya que no puedo hacer sumas con el variant 
-        int valor_1=get<int>(registers[reg_origen1]);
-        int valor_2=get<int>(registers[reg_origen2]);
-        int result=valor_1+valor_2;
-        registers[reg_destino]=result;
+        //se visita los 2 datos de registros simultaneamente 
+        return visit([&](const auto& valor1,const auto& valor2)->expected<void,VMError>{
 
-        return{};
+            
+            using tipo_de_dato_1=decay_t<decltype(valor1)>;
+            using tipo_de_dato_2=decay_t<decltype(valor2)>;
+
+            //se comprueba que ambos valores sean int o float
+            if constexpr((is_same_v<tipo_de_dato_1,int>||is_same_v<tipo_de_dato_1,float>)&&(is_same_v<tipo_de_dato_2,int>||is_same_v<tipo_de_dato_2,float>)){
+                using Resultado=common_type_t<tipo_de_dato_1,tipo_de_dato_2>;
+                Resultado result=static_cast<Resultado>(valor1+valor2);
+                registers[reg_destino]=result;
+                return{};
+            }else{
+
+                return unexpected(VMError::TYPE_MISMATCH);
+
+            }
+
+
+        },registers[reg_origen1],registers[reg_origen2]);
+
 
     }
     case Opcode::SUB:
@@ -237,12 +252,26 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
             return unexpected(VMError::REG_OUT_OF_BOUNDS);
 
         }
-        int valor_1=get<int>(registers[reg_origen1]);
-        int valor_2=get<int>(registers[reg_origen2]);
-        int result=valor_1-valor_2;
-        registers[reg_destino]=result;
+        return visit([&](const auto& valor1,const auto& valor2)->expected<void,VMError>{
 
-        return{};
+
+            using tipo_de_dato_1=decay_t<decltype(valor1)>;
+            using tipo_de_dato_2=decay_t<decltype(valor2)>;
+
+            //se comprueba que ambos valores sean int o float
+            if constexpr((is_same_v<tipo_de_dato_1,int>||is_same_v<tipo_de_dato_1,float>)&&(is_same_v<tipo_de_dato_2,int>||is_same_v<tipo_de_dato_2,float>)){
+                using Resultado=common_type_t<tipo_de_dato_1,tipo_de_dato_2>;
+                Resultado result=static_cast<Resultado>(valor1-valor2);
+                registers[reg_destino]=result;
+                return{};
+            }else{
+
+                return unexpected(VMError::TYPE_MISMATCH);
+
+            }
+
+
+        },registers[reg_origen1],registers[reg_origen2]);
 
     }
     case Opcode::JMP_IF:
