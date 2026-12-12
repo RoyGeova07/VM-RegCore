@@ -6,7 +6,7 @@ int main()
 {
 
     VM_RegCore vm;
-    auto resultado_carga=vm.load_binary("archivos_binarios/jmp_if_misaligned.bin");
+    auto resultado_carga=vm.load_binary("archivos_binarios/jmp_if_backward_out.bin");
     if(!resultado_carga)
     {
 

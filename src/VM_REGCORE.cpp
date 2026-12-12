@@ -268,18 +268,22 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
             return unexpected(VMError::TYPE_MISMATCH);
 
         }
-        //se reconstruye la direccion de salta(16 bits)
-        uint16_t direccion=static_cast<uint16_t>(static_cast<uint16_t>(operandos[1]<<8)|static_cast<uint16_t>(operandos[2]));
-        if(*valor!=0)
+        //se reconstruye el offset (16 bits), para permitir saltos hacia atras
+        int16_t offset=static_cast<uint16_t>(static_cast<int16_t>(operandos[1]<<8)|static_cast<uint16_t>(operandos[2]));
+        if(*valor>0)
         {
 
+            //salto relativo en bytes, aqui ya en este punto pc ya apunta a la siguiente instruccion
+            long long pc_actual=static_cast<long long>(pc)-4;
+            long long destino=pc_actual+offset;
+
             //se comprueba que la direccion sea valida
-            if(direccion>=instruction_memory.size()||direccion%4!=0){
+            if(destino<0||destino>=static_cast<long long>(instruction_memory.size())||destino%4!=0){
 
                 return unexpected(VMError::CONTADOR_PROGRAMA_FUERA_DE_LIMITES);
 
             }
-            pc=direccion;
+            pc=static_cast<size_t>(destino);
 
         }
         return{};
@@ -356,6 +360,13 @@ expected<int,VMError>VM_RegCore::leer_registros(size_t indice)const
         return unexpected(VMError::REG_OUT_OF_BOUNDS);
 
     }
-    return get<int>(registers[indice]);
+    auto valor=get_if<int>(&registers[indice]);
+    if(valor==nullptr)
+    {
+
+        return unexpected(VMError::TYPE_MISMATCH);
+
+    }
+    return *valor;
 
 }
