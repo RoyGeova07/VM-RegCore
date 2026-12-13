@@ -30,7 +30,7 @@ namespace fs=std::filesystem;
 
 //ruta de archivos binarios se difine en el cmake
 const fs::path carpetita=RUTA_BINARIOS;
-const char*archivo_main="jmp_if_backward_out.bin";
+const char*archivo_main="add.bin";
 const char* nombre_error(VMError error)
 {
     switch (error)
