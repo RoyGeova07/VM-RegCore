@@ -1,6 +1,7 @@
 #ifndef VM_REGCORE_H
 #define VM_REGCORE_H
 
+#include <cstddef>
 #include <vector>
 #include <cstdint>
 #include <variant>
@@ -9,8 +10,6 @@
 #include <span>
 #include<array>
 #include<type_traits>
-
-using namespace std;
 
 //opcode: es un numero que identifica una instruccion
 enum class Opcode:uint8_t
@@ -42,7 +41,7 @@ enum class VMError {
 using HeapPointer = size_t;
 
 
-using Operandos=array<uint8_t,3>;
+using Operandos=std::array<uint8_t,3>;
 
 // Banco de registros dinámico usando std::variant (C++17/23)
 using RegisterData = std::variant<int, float, std::string, HeapPointer>;
@@ -77,7 +76,7 @@ public:
     std::expected<uint8_t, VMError> fetch();
     
     std::expected<Opcode,VMError>decode(uint8_t opcode);
-    expected<int,VMError>leer_registros(size_t indice)const;
+    std::expected<int,VMError>leer_registros(std::size_t indice)const;
 private:
     
     // Funciones auxiliares que el estudiante debe implementar en el .cpp

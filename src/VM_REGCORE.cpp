@@ -1,7 +1,26 @@
 #include"VM_REGCORE.h"
 #include<fstream>
 #include<iostream>
-using namespace std;
+
+using std::common_type_t;
+using std::cout;
+using std::decay_t;
+using std::expected;
+using std::get_if;
+using std::ifstream;
+using std::ios;
+using std::is_same_v;
+using std::move;
+using std::size_t;
+using std::streampos;
+using std::streamsize;
+using std::string;
+using std::uint8_t;
+using std::uint16_t;
+using std::int16_t;
+using std::unexpected;
+using std::vector;
+using std::visit;
 
 VM_RegCore::VM_RegCore():registers(16,RegisterData{0}),instruction_memory{},pc(0)
 {
@@ -218,7 +237,7 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
         //se visita los 2 datos de registros simultaneamente 
         return visit([&](const auto& valor1,const auto& valor2)->expected<void,VMError>{
 
-            
+
             using tipo_de_dato_1=decay_t<decltype(valor1)>;
             using tipo_de_dato_2=decay_t<decltype(valor2)>;
 

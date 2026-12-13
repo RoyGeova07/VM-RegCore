@@ -9,7 +9,19 @@
 #include<string>
 #include<vector>
 
-using namespace std;
+using std::cin;
+using std::cout;
+using std::numeric_limits;
+using std::ofstream;
+using std::ostringstream;
+using std::size_t;
+using std::streamsize;
+using std::string;
+using std::uint8_t;
+using std::vector;
+using std::expected;
+using std::ios;
+
 namespace fs=std::filesystem;
 
 #ifndef RUTA_BINARIOS
