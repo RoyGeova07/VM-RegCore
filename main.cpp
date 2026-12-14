@@ -30,7 +30,9 @@ int main()
     auto r1=vm.leer_registros(1);
     auto r2=vm.leer_registros(2);
     auto r3=vm.leer_registros(3);
-    if(!r1||!r2||!r3)
+    auto r4=vm.leer_registros(4);
+    auto r5=vm.leer_registros(5);
+    if(!r1||!r2||!r3||!r4||!r5)
     {
 
         cout<<"Error al consultar los registros\n";
@@ -40,6 +42,8 @@ int main()
     cout<<"R1: "<<*r1<<'\n';
     cout<<"R2: "<<*r2<<'\n';
     cout<<"R3: "<<*r3<<'\n';
+    cout<<"R4: "<<*r4<<'\n';
+    cout<<"R5: "<<*r5<<'\n';
 
     cout<<"PC final: "<<vm.programa_contador()<<'\n';
 

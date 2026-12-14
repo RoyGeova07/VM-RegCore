@@ -243,10 +243,10 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
 
             //se comprueba que ambos valores sean int o float
             if constexpr((is_same_v<tipo_de_dato_1,int>||is_same_v<tipo_de_dato_1,float>)&&(is_same_v<tipo_de_dato_2,int>||is_same_v<tipo_de_dato_2,float>)){
-                using Resultado=common_type_t<tipo_de_dato_1,tipo_de_dato_2>;
-                Resultado result=static_cast<Resultado>(valor1+valor2);
-                registers[reg_destino]=result;
+                
+                registers[reg_destino]=valor1+valor2;
                 return{};
+                
             }else{
 
                 return unexpected(VMError::TYPE_MISMATCH);
@@ -279,9 +279,8 @@ expected<void,VMError>VM_RegCore::execute(Opcode opcode,const Operandos& operand
 
             //se comprueba que ambos valores sean int o float
             if constexpr((is_same_v<tipo_de_dato_1,int>||is_same_v<tipo_de_dato_1,float>)&&(is_same_v<tipo_de_dato_2,int>||is_same_v<tipo_de_dato_2,float>)){
-                using Resultado=common_type_t<tipo_de_dato_1,tipo_de_dato_2>;
-                Resultado result=static_cast<Resultado>(valor1-valor2);
-                registers[reg_destino]=result;
+                
+                registers[reg_destino]=valor1-valor2;
                 return{};
             }else{
 
