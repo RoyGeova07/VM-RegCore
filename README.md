@@ -95,7 +95,9 @@ Cada instrucción mide **exactamente 4 bytes**: un opcode y tres argumentos. Los
 | `0x06` | `PRINT` | origen, `00`, `00` | Imprime un registro, resolviendo su tipo |
 | `0xFF` | `HALT` | `00`, `00`, `00` | Termina la ejecución |
 
-**Notas sobre `JMP_IF`:** el offset se cuenta en bytes desde la propia instrucción, puede ser negativo, y el destino debe estar dentro del programa y ser múltiplo de 4.
+
+> [!NOTE]
+> **Notas sobre `JMP_IF`:** el offset se cuenta en bytes desde la propia instrucción, puede ser negativo, y el destino debe estar dentro del programa y ser múltiplo de 4.
 
 ## Requisitos
 
@@ -128,7 +130,8 @@ Se generan dos ejecutables dentro de `build/`:
 
 ## Uso
 
-> **Importante:** ejecuta los programas desde la **carpeta raíz** del proyecto, porque `main.cpp` usa una ruta relativa.
+> [!IMPORTANT]
+> **Ejecuta los programas desde la **carpeta raíz** del proyecto, porque `main.cpp` usa una ruta relativa.**
 
 ### Programa principal
 
