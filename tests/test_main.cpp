@@ -47,11 +47,36 @@ const char* nombre_error(VMError error)
     return "ERROR_DESCONOCIDO";
 }
 
+void mostrar_error(VMError error){
+
+    cout<<" Error: "<<nombre_error(error)<<" (codigo "<<static_cast<int>(error)<<")\n";
+
+}
+
+//aqui solo se mostraran R1,R2 Y R3
+void mostrar_registros(const VM_RegCore& vm){
+
+    cout<<" Exito ->";
+    for(size_t recorrido=1;recorrido<=3;recorrido++){
+
+        auto valor=vm.leer_registros(recorrido);
+        if(valor)
+            cout<<" R"<<recorrido<<"="<<*valor;
+
+    }
+    cout<<"\n";
+    //PC final = byte donde quedo el programa. Cada instruccion mide 4 bytes
+    cout<<" PC final: "<<vm.programa_contador()<<" | Instrucciones ejecutadas: "<<vm.instrucciones_ejecutadas()<<" ("<<vm.instrucciones_ejecutadas()*4<<" bytes)\n";
+
+}
+
+
 bool ejecutar_archivo(const fs::path& ruta)
 {
 
     cout<<"\n=== "<<ruta.filename().string()<<" ===\n";
     VM_RegCore vm;
+    vm.mostrar_pasos=true;
     auto resultado=vm.load_binary(ruta.string());
     if(resultado)
     {
@@ -62,11 +87,11 @@ bool ejecutar_archivo(const fs::path& ruta)
     if(!resultado)
     {
 
-        cout<<"Error: "<<nombre_error(resultado.error())<<" (codigo) "<<static_cast<int>(resultado.error())<<" )\n";
+        mostrar_error(resultado.error());
         return false;
 
     }
-    cout<<"OK. PC final: "<<vm.programa_contador()<<"\n";
+    mostrar_registros(vm);
     return true;
 
 }
@@ -87,6 +112,19 @@ Resultado correr(VM_RegCore& vm, const fs::path& ruta){
     auto original=cout.rdbuf(captura.rdbuf());
     auto estado=vm.run();
     cout.rdbuf(original);
+
+    //segunda ejecucion. solo para mostrar lo que hace el archivo
+    VM_RegCore visible;
+    visible.mostrar_pasos=true;
+    cout<<" Archivo: "<<ruta.filename().string()<<"\n";
+    REQUIRE(visible.load_binary(ruta.string()).has_value());
+    auto result=visible.run();
+    if(result){
+        mostrar_registros(visible);
+    }else{
+        mostrar_error(result.error());
+    }
+
     return{estado,captura.str()};
 
 }
@@ -124,6 +162,29 @@ fs::path bin_temporal(const string& nombre,const vector<uint8_t>& bytes)
     archivo.write(reinterpret_cast<const char*>(bytes.data()),static_cast<streamsize>(bytes.size()));
     return ruta;
 }
+
+//aqui escribe el nombre de cada prueba antes de ejecutarla
+struct Titulos:doctest::IReporter
+{
+    
+    Titulos(const doctest::ContextOptions&){}
+    void test_case_start(const doctest::TestCaseData& prueba)override{
+        cout<<"\n --- "<<prueba.m_name<<" ---\n";
+    }
+    void report_query(const doctest::QueryData&) override{}
+    void test_run_start() override{}
+    void test_run_end(const doctest::TestRunStats&) override{}
+    void test_case_reenter(const doctest::TestCaseData&) override{}
+    void test_case_end(const doctest::CurrentTestCaseStats&) override{}
+    void test_case_exception(const doctest::TestCaseException&) override{}
+    void subcase_start(const doctest::SubcaseSignature&) override{}
+    void subcase_end() override{}
+    void log_assert(const doctest::AssertData&) override{}
+    void log_message(const doctest::MessageData&) override{}
+    void test_case_skipped(const doctest::TestCaseData&) override{}
+
+};
+REGISTER_LISTENER("titulos",1,Titulos);
 
 
 //---------------- pruebas unitarias ----------------
@@ -247,6 +308,20 @@ TEST_CASE("JMP_IF hacia atras forma un ciclo"){
     CHECK(registro(vm,1)==0);
 }
 
+TEST_CASE("PC final y bytes ejecutados en un programa lineal"){
+    VM_RegCore vm;
+    archivos_que_se_ejecutan_con_exito(vm,"add.bin");
+    CHECK(vm.programa_contador()==16);
+    CHECK(vm.instrucciones_ejecutadas()==4);
+}
+
+TEST_CASE("un ciclo ejecuta mas instrucciones que las del archivo"){
+    VM_RegCore vm;
+    archivos_que_se_ejecutan_con_exito(vm,"jmp_if_backward.bin");
+    CHECK(vm.programa_contador()==24);//el archivo mide 24 bytes
+    CHECK(vm.instrucciones_ejecutadas()==12);//pero se ejecutaron 48 bytes
+}
+
 TEST_CASE("opcode corrupto"){
     archivos_que_se_ejecutan_con_fallos(carpetita/"invalid.bin",VMError::INVALID_OPCODE);
 }
@@ -284,6 +359,7 @@ TEST_CASE("archivo vacio"){
     VM_RegCore vm;
     auto carga=vm.load_binary(bin_temporal("vacio.bin",{}).string());
     REQUIRE_FALSE(carga.has_value());
+    mostrar_error(carga.error());
     CHECK(carga.error()==VMError::ERROR_LECTURA_ARCHIVO);
 }
 
@@ -291,6 +367,7 @@ TEST_CASE("archivo que no existe"){
     VM_RegCore vm;
     auto carga=vm.load_binary("no_existe.bin");
     REQUIRE_FALSE(carga.has_value());
+    mostrar_error(carga.error());
     CHECK(carga.error()==VMError::FILE_NOT_FOUND);
 }
 

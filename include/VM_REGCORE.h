@@ -57,10 +57,13 @@ private:
     // Program Counter
     size_t pc;
     bool detenido=false;
+    size_t pasos=0;//instrucciones ejecutadas
 
 public:
     // Constructor: Inicializa los 16 registros y el PC en 0
     VM_RegCore();
+
+    bool mostrar_pasos=false;
 
     // Carga un archivo .bin a la memoria de instrucciones
     // Prohibido usar std::getline. Se debe leer a nivel de bytes.
@@ -72,6 +75,7 @@ public:
     size_t registros_contados()const;
     size_t programa_contador()const;
     size_t tamanio_memoria()const;
+    size_t instrucciones_ejecutadas()const;//indica cuantas insutrcciones se ejecutaron en run 
 
     std::expected<uint8_t, VMError> fetch();
     

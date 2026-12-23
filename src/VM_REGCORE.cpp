@@ -53,6 +53,13 @@ size_t VM_RegCore::tamanio_memoria()const
 
 }
 
+//cada instruccion mide 4 bytes, entonces bytes ejecutados=pasos*4
+size_t VM_RegCore::instrucciones_ejecutadas()const{
+
+    return pasos;
+
+}
+
 expected<void,VMError>VM_RegCore::load_binary(const string& filename)
 {
 
@@ -101,6 +108,7 @@ expected<void,VMError>VM_RegCore::load_binary(const string& filename)
     instruction_memory=move(buffer);
     pc=0;
     detenido=false;
+    pasos=0;
 
     return{};
 
@@ -348,6 +356,7 @@ expected<void,VMError>VM_RegCore::run()
 {
 
     detenido=false;
+    pasos=0;
     while(!detenido)
     {
 
@@ -384,12 +393,58 @@ expected<void,VMError>VM_RegCore::run()
 
         }
 
+        //aqui se explica la instruccion antes de que se ejecute
+        size_t inicio=pc-4;//byte donde empieza
+        size_t a=operandos[0],b=operandos[1],d=operandos[2];
+        if(mostrar_pasos){
+
+            cout<<" ["<<inicio<<"] ";
+            switch(*opcode){
+
+                case Opcode::LOAD_IMM: cout<<"CARGA R"<<a<<" = "<<(b<<8|d);break;
+                case Opcode::MOV: cout<<"COPIA R"<<b<<" en R"<<a;break;
+                case Opcode::ADD: cout<<"SUMA R"<<a<<" = R"<<b<<" + R"<<d;break;
+                case Opcode::SUB: cout<<"RESTA R"<<a<<" = R"<<b<<" - R"<<d;break;
+                case Opcode::JMP_IF: cout<<"JMP_IF R"<<a;break;
+                case Opcode::PRINT: cout<<"IMPRIME ";break;
+                case Opcode::HALT: cout<<"HALT: fin del programa";break;
+
+            }
+
+        }
+
         //execute
         auto execution_result=execute(*opcode,operandos);
         if(!execution_result)
         {
 
+            if(mostrar_pasos)
+                cout<<" -> fallo\n";
             return unexpected(execution_result.error());
+
+        }
+        ++pasos;
+
+        //se muestre lo que paso despues de ejecutar
+        if(mostrar_pasos){
+
+            if(*opcode==Opcode::ADD||*opcode==Opcode::SUB||*opcode==Opcode::MOV){
+
+                cout<<" -> R"<<a<<" = ";
+                visit([](const auto& valor){cout<<valor;},registers[a]);
+
+            }
+            if(*opcode==Opcode::JMP_IF){
+
+                if(pc==inicio+4){
+                    cout<<" -> no salta";
+                }else{
+                    cout<<" -> salta al byte "<<pc;
+                }
+
+            }
+            if(*opcode!=Opcode::PRINT)//EL PRINT YA HACE SU SALTO DE LINEA
+                cout<<"\n";
 
         }
 
