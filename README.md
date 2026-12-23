@@ -9,9 +9,9 @@
 
 | | |
 |---|---|
-| **Estudiante** | Roy Umaña |
+| **Estudiante** |  [Roy Umaña](https://github.com/RoyGeova07) |
 | **Clase** | Lenguajes de Programación |
-| **Docente** | Ing. Jose Isaac Orellana Velasquez |
+| **Docente** | [Ing. Jose Isaac Orellana Velasquez](https://github.com/isaacorellanaunitec) |
 | **Periodo** | II - 2026 |
 | **Universidad** | UNITEC, San Pedro Sula |
 
